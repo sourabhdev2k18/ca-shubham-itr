@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA Shubham Chourasiya — ITR Filing Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --ink:#13202B;
+    --paper:#F6F3EC;
+    --paper-2:#EFEAE0;
+    --green:#1B7A43;
+    --green-dark:#0F5A30;
+    --gold:#B8912F;
+    --line: rgba(11,37,69,0.18);
+    --shadow: 0 12px 30px rgba(11,37,69,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--navy);
+  }
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.04em;}
+  a{color:inherit;}
+
+  /* Watermark texture */
+  .paper-bg{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(11,37,69,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1080px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .seal{
+    width:40px; height:40px; border-radius:50%;
+    border:2px solid var(--green); display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--green); font-size:14px;
+    flex-shrink:0;
+  }
+  .brand-text{line-height:1.1;}
+  .brand-text .name{font-family:'Fraunces',serif; font-weight:600; font-size:17px; color:var(--navy);}
+  .brand-text .role{font-size:11px; color:var(--green-dark); text-transform:uppercase; letter-spacing:0.08em;}
+  nav.links{display:flex; gap:28px; font-size:14px;}
+  nav.links a{text-decoration:none; color:var(--navy); opacity:0.75; font-weight:500;}
+  nav.links a:hover{opacity:1;}
+  .cta-btn{
+    background:var(--green); color:#fff !important; padding:10px 20px;
+    border-radius:2px; text-decoration:none; font-weight:600; font-size:14px;
+    box-shadow:var(--shadow); border:1px solid var(--green-dark);
+  }
+  .cta-btn:hover{background:var(--green-dark);}
+
+  /* HERO */
+  .hero{
+    max-width:1080px; margin:0 auto; padding:72px 24px 56px;
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--green-dark);
+    border:1px solid var(--green); padding:5px 12px; border-radius:100px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{content:"●"; color:var(--green); font-size:8px;}
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px); font-weight:600; line-height:1.08;
+  }
+  .hero h1 .accent{color:var(--green);}
+  .hero p.lede{
+    margin-top:20px; font-size:17px; max-width:46ch; color:#2b3b47;
+  }
+  .hero .actions{margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-outline{
+    border:1.5px solid var(--navy); padding:10px 22px; border-radius:2px;
+    text-decoration:none; font-weight:600; font-size:14px; color:var(--navy)!important;
+  }
+  .btn-outline:hover{background:var(--navy); color:#fff!important;}
+
+  /* Document card - signature element */
+  .doc-card{
+    background:#fff; border:1px solid var(--line); border-radius:4px;
+    box-shadow:var(--shadow); padding:28px; position:relative;
+    transform:rotate(-1.2deg);
+  }
+  .doc-card::before{
+    content:"AY 2026–27";
+    position:absolute; top:-14px; right:20px;
+    background:var(--navy); color:#fff; font-family:'IBM Plex Mono',monospace;
+    font-size:11px; padding:6px 12px; letter-spacing:0.05em; border-radius:2px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+  .doc-card .doc-title{font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#7a8a94; margin-bottom:14px;}
+  .doc-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed var(--line); font-size:14px;}
+  .doc-row:last-child{border-bottom:none;}
+  .doc-row .stamp{
+    color:var(--green); font-weight:700; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    border:1.5px solid var(--green); padding:2px 8px; border-radius:100px; transform:rotate(-4deg); display:inline-block;
+  }
+
+  section{max-width:1080px; margin:0 auto; padding:64px 24px;}
+  .section-head{max-width:60ch; margin-bottom:40px;}
+  .section-head .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--green-dark); margin-bottom:10px; display:block;
+  }
+  .section-head h2{font-size:clamp(26px,3vw,36px); font-weight:600;}
+
+  /* Services grid */
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .service-card{
+    background:#fff; border:1px solid var(--line); border-radius:4px; padding:26px;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .service-card:hover{box-shadow:var(--shadow); transform:translateY(-3px);}
+  .service-card .tag{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    background:var(--paper-2); border:1px solid var(--line); padding:3px 10px; border-radius:100px; margin-bottom:14px;
+  }
+  .service-card h3{font-size:19px; margin-bottom:8px; font-weight:600;}
+  .service-card p{margin:0; font-size:14px; color:#3d4d58;}
+
+  /* Why choose - ledger style */
+  .ledger{
+    background:var(--navy); color:#fff; border-radius:6px; padding:44px;
+    display:grid; grid-template-columns:1fr 1fr; gap:32px;
+  }
+  .ledger h2{color:#fff;}
+  .ledger-list{list-style:none; margin:0; padding:0; display:grid; gap:16px;}
+  .ledger-list li{display:flex; gap:12px; align-items:flex-start; font-size:15px; opacity:0.92;}
+  .check{
+    flex-shrink:0; width:22px; height:22px; border-radius:50%; background:var(--green);
+    display:flex; align-items:center; justify-content:center; font-size:12px; margin-top:2px;
+  }
+  .ledger .side{border-left:1px solid rgba(255,255,255,0.18); padding-left:32px; display:flex; flex-direction:column; justify-content:center;}
+  .side .big{font-family:'Fraunces',serif; font-size:48px; font-weight:700; color:var(--gold); line-height:1;}
+  .side .cap{font-size:13px; opacity:0.75; margin-top:6px;}
+
+  /* Timeline / deadline banner */
+  .banner{
+    background:linear-gradient(90deg, var(--green-dark), var(--green));
+    color:#fff; padding:22px 24px; display:flex; align-items:center; justify-content:center;
+    gap:14px; text-align:center; flex-wrap:wrap; font-size:15px;
+  }
+  .banner strong{font-family:'Fraunces',serif; font-weight:600; font-size:17px;}
+  .banner .divider{opacity:0.5;}
+
+  /* Contact / visiting card */
+  .card-official{
+    background:#fff; border:1px solid var(--line); border-radius:6px; box-shadow:var(--shadow);
+    padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:32px;
+  }
+  .card-official .id{display:flex; gap:16px; align-items:center; margin-bottom:22px;}
+  .id .badge{
+    width:56px; height:56px; border-radius:50%; border:2px solid var(--green);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif;
+    font-weight:700; color:var(--green); font-size:20px;
+  }
+  .id .who .full{font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--navy);}
+  .id .who .cred{font-size:13px; color:var(--green-dark); font-weight:600; letter-spacing:0.03em;}
+  .contact-list{list-style:none; margin:0; padding:0; display:grid; gap:14px; font-size:15px;}
+  .contact-list li{display:flex; gap:12px;}
+  .contact-list .lbl{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; color:#7a8a94; width:64px; flex-shrink:0; padding-top:2px;}
+  .offices{border-left:1px dashed var(--line); padding-left:32px; display:flex; flex-direction:column; justify-content:center; gap:18px;}
+  .office h4{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--green-dark); margin-bottom:4px; font-family:'IBM Plex Mono',monospace;}
+  .office p{margin:0; font-size:14px; color:#2b3b47;}
+
+  footer{
+    border-top:1px solid var(--line); padding:32px 24px; text-align:center;
+    font-size:13px; color:#7a8a94;
+  }
+
+  @media (max-width: 800px){
+    .hero{grid-template-columns:1fr; padding-top:48px;}
+    .grid-2{grid-template-columns:1fr;}
+    .ledger{grid-template-columns:1fr;}
+    .ledger .side{border-left:none; border-top:1px solid rgba(255,255,255,0.18); padding-left:0; padding-top:24px;}
+    .card-official{grid-template-columns:1fr;}
+    .offices{border-left:none; border-top:1px dashed var(--line); padding-left:0; padding-top:24px;}
+    nav.links{display:none;}
+  }
+  :focus-visible{outline:2px solid var(--green); outline-offset:2px;}
+</style>
+</head>
+<body class="paper-bg">
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="seal">CA</div>
+      <div class="brand-text">
+        <div class="name">Shubham Chourasiya</div>
+        <div class="role">Chartered Accountant</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="cta-btn" href="#contact">File your ITR</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">e-Filing Open · AY 2026–27</span>
+    <h1>File your return<br>the <span class="accent">right</span> way,<br>not the rushed way.</h1>
+    <p class="lede">Professional, accurate and confidential ITR filing for salaried individuals and small businesses — handled end‑to‑end by a practising Chartered Accountant.</p>
+    <div class="actions">
+      <a class="cta-btn" href="tel:+918269131517">Call 82691 31517</a>
+      <a class="btn-outline" href="mailto:cachourasiya01@gmail.com">Email your documents</a>
+    </div>
+  </div>
+  <div class="doc-card">
+    <div class="doc-title">Return summary</div>
+    <div class="doc-row"><span>Form type</span><span class="mono">ITR‑1 / ITR‑4</span></div>
+    <div class="doc-row"><span>Assessment year</span><span class="mono">2026‑27</span></div>
+    <div class="doc-row"><span>Filing mode</span><span class="mono">Excel Utility + Online</span></div>
+    <div class="doc-row"><span>Status</span><span class="stamp">✓ Verified</span></div>
+  </div>
+</section>
+
+<div class="banner">
+  <span><strong>File early.</strong> Stay worry‑free.</span>
+  <span class="divider">—</span>
+  <span>Beat the last‑minute rush and file your returns conveniently online.</span>
+</div>
+
+<section id="services">
+  <div class="section-head">
+    <span class="kicker">What's covered</span>
+    <h2>Built for two kinds of filers</h2>
+  </div>
+  <div class="grid-2">
+    <div class="service-card">
+      <span class="tag">ITR‑1 · Sahaj</span>
+      <h3>Salaried individuals</h3>
+      <p>For income from salary, one house property, and other sources up to ₹50 lakh. Straightforward filing with maximum eligible deductions applied correctly.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">ITR‑4 · Sugam</span>
+      <h3>Business & professionals</h3>
+      <p>Presumptive income under 44AD/44ADA/44AE for small businesses and professionals — filed with the documentation to back every figure.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">Excel Utility</span>
+      <h3>Offline preparation</h3>
+      <p>Returns prepared on the official Excel utility, cross‑checked against Form 26AS and AIS before upload — nothing filed on assumption.</p>
+    </div>
+    <div class="service-card">
+      <span class="tag">Portal Filing</span>
+      <h3>Online submission</h3>
+      <p>Direct filing and e‑verification on the Income Tax e‑Filing portal, with acknowledgement and computation shared back to you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="ledger">
+    <div>
+      <h2>Why file with a CA, not an app</h2>
+      <ul class="ledger-list" style="margin-top:28px;">
+        <li><span class="check">✓</span> Accurate & timely filing — no auto‑fill guesswork</li>
+        <li><span class="check">✓</span> Maximum refund, claimed within the rules</li>
+        <li><span class="check">✓</span> 100% secure & confidential handling of documents</li>
+        <li><span class="check">✓</span> Expert guidance for notices and past filings</li>
+        <li><span class="check">✓</span> Affordable, transparent fees — quoted upfront</li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="big">ACA</div>
+      <div class="cap">Associate Chartered Accountant<br>B.Com · Registered Practice</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <span class="kicker">Get in touch</span>
+    <h2>Two offices, one point of contact</h2>
+  </div>
+  <div class="card-official">
+    <div>
+      <div class="id">
+        <div class="badge">CA</div>
+        <div class="who">
+          <div class="full">CA Shubham Chourasiya</div>
+          <div class="cred">CA · ACA · B.Com</div>
+        </div>
+      </div>
+      <ul class="contact-list">
+        <li><span class="lbl">Phone</span><a href="tel:+918269131517">+91 82691 31517</a></li>
+        <li><span class="lbl">Email</span><a href="mailto:cachourasiya01@gmail.com">cachourasiya01@gmail.com</a></li>
+        <li><span class="lbl">Portal</span><a href="https://www.incometax.gov.in" target="_blank" rel="noopener">incometax.gov.in</a></li>
+      </ul>
+    </div>
+    <div class="offices">
+      <div class="office">
+        <h4>Registered Office</h4>
+        <p>Next to Bajaj Gold Loan</p>
+      </div>
+      <div class="office">
+        <h4>Branch Office</h4>
+        <p>Opposite Girls College, White House, Pipariya</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 CA Shubham Chourasiya — Chartered Accountant. Income tax filing assistance for AY 2026‑27.
+</footer>
+
+</body>
+</html>
